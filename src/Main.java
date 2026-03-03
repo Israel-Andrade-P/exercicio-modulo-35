@@ -1,12 +1,14 @@
 import enumeration.LangType;
-import model.Language;
 import patterns.LanguageBuilder;
+import patterns.LanguageStrategy;
 
 void main() {
-    Language language = LanguageBuilder.builder()
+    String greeting = LanguageStrategy.greets(
+            LanguageBuilder.builder()
             .tones(5)
             .spokenCount(199L)
-            .build(LangType.CHINESE);
+            .build(LangType.CHINESE)
+    );
 
-    IO.println(language.greet());
+    IO.println(greeting);
 }
